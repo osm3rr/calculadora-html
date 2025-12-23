@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Semántica - Material Didáctico</title>
+    <!-- 
+        Nota Pedagógica:
+        No incluimos etiquetas <style> ni archivos CSS externos.
+        El objetivo es observar la estructura pura y la semántica que ofrece HTML por defecto.
+    -->
+</head>
+<body>
+
+    <!-- 
+        Utilizamos <header> para la cabecera del documento global.
+        Esto ayuda a los lectores de pantalla a identificar el inicio y contexto de la página.
+    -->
+    <header class="page-header">
+        <h1 class="page-header__title">Calculadora Básica: Edición Semántica</h1>
+        <p class="page-header__meta">Versión Didáctica 1.0<br>
+        <small>Explorando etiquetas más allá del &lt;div&gt;</small></p>
+    </header>
+
+    <!-- 
+        <main> define el contenido principal y único de este documento.
+        Solo debe haber un <main> visible por página.
+    -->
+    <main class="main-content">
+
+        <!-- 
+            <section> vs <article>:
+            Usamos <article> porque la calculadora es un componente independiente y reutilizable.
+            Podría distribuirse o sindicarse ("widget de calculadora") por sí solo.
+        -->
+        <article class="calculator" aria-labelledby="calc-title">
+            
+            <!-- Cabecera interna del artículo/componente -->
+            <header class="calculator__header">
+                <h2 id="calc-title" class="calculator__title">Modelo CASIO-HTML5</h2>
+            </header>
+
+            <!-- 
+                La calculadora es fundamentalmente un formulario: recibe input del usuario y muestra output.
+                Usar <form> permite agrupar controles lógicamente.
+            -->
+            <form class="calculator__form" name="calc_form" id="calc_form">
+
+                <!-- 
+                    Agrupamos la "Pantalla" en su propio <fieldset>.
+                    <fieldset> agrupa controles relacionados, y <legend> los titula.
+                -->
+                <fieldset class="calculator__display-group">
+                    <legend class="calculator__legend">Pantalla de Resultados</legend>
+                    
+                    <!-- 
+                        <output> es la etiqueta semántica correcta para resultados de cálculos.
+                        El atributo 'for' debería listar los IDs de los inputs que contribuyen al resultado (se haría dinámico con JS).
+                    -->
+                    <div class="calculator__display-wrapper">
+                        <output class="calculator__output" name="result" title="Resultado actual">0</output>
+                    </div>
+                </fieldset>
+
+                <!-- 
+                    Agrupamos los botones en otro <fieldset> para diferenciarlos semánticamente de la pantalla.
+                -->
+                <fieldset class="calculator__keyboard">
+                    <legend class="calculator__legend">Teclado Numérico y Operaciones</legend>
+
+                    <!-- 
+                        AREA DE OPERACIONES (Limpiar / Borrar) 
+                    -->
+                    <section class="calculator__keys-actions" aria-label="Controles de borrado">
+                        <!-- 
+                            type="button": Importante para evitar que el formulario se envíe (submit) al hacer click.
+                            data-*: Atributos personalizados para lógica futura (JS).
+                            aria-label: Describe la acción para lectores de pantalla si el texto visible es ambiguo o icónico.
+                        -->
+                        <button type="button" class="calc-btn calc-btn--action calc-btn--clear" data-type="action" data-value="clear" title="Borrar todo">
+                            C
+                        </button>
+                    </section>
+
+                    <!-- 
+                        AREA NUMÉRICA Y OPERADORES
+                        Podríamos usar <div> para layout, pero mantenemos semántica plana aquí.
+                        El orden de tabulación (navigable por teclado) sigue el orden del código.
+                    -->
+                    
+                    <!-- Fila 7-8-9 / -->
+                    <div class="calculator__row">
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="7">
+                            <data value="7">7</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="8">
+                            <data value="8">8</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="9">
+                            <data value="9">9</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--operator" data-type="operator" data-value="/" aria-label="Dividir">
+                            <kbd>/</kbd> <!-- <kbd> indica input de teclado, semánticamente interesante aquí -->
+                        </button>
+                    </div>
+
+                    <!-- Fila 4-5-6 * -->
+                    <div class="calculator__row">
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="4">
+                            <data value="4">4</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="5">
+                            <data value="5">5</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="6">
+                            <data value="6">6</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--operator" data-type="operator" data-value="*" aria-label="Multiplicar">
+                            <kbd>*</kbd>
+                        </button>
+                    </div>
+
+                    <!-- Fila 1-2-3 - -->
+                    <div class="calculator__row">
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="1">
+                            <data value="1">1</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="2">
+                            <data value="2">2</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--number" data-type="number" data-value="3">
+                            <data value="3">3</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--operator" data-type="operator" data-value="-" aria-label="Restar">
+                            <kbd>-</kbd>
+                        </button>
+                    </div>
+
+                    <!-- Fila 0 . = + -->
+                    <div class="calculator__row">
+                        <button type="button" class="calc-btn calc-btn--number calc-btn--zero" data-type="number" data-value="0">
+                            <data value="0">0</data>
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--decimal" data-type="decimal" data-value="." aria-label="Punto decimal">
+                            .
+                        </button>
+                        <!-- type="submit" podría usarse para "Calcular", pero en una SPA/JS app solemos usar button -->
+                        <button type="button" class="calc-btn calc-btn--equal" data-type="equal" aria-label="Calcular resultado">
+                            =
+                        </button>
+                        <button type="button" class="calc-btn calc-btn--operator" data-type="operator" data-value="+" aria-label="Sumar">
+                            <kbd>+</kbd>
+                        </button>
+                    </div>
+
+                </fieldset>
+            </form>
+            
+            <!-- Pie del componente calculadora -->
+            <footer class="calculator__footer">
+                <small>Nota: Sin funcionalidad JS activada.</small>
+            </footer>
+
+        </article>
+
+    </main>
+
+    <!-- 
+        <footer> principal del documento.
+        Información de copyright, autoría y fechas.
+    -->
+    <footer class="page-footer">
+        <!-- <address> provee información de contacto del autor/dueño del documento -->
+        <address class="page-footer__author">
+            Creado por: <a href="mailto:profesor@ejemplo.com">El Arquitecto Web</a>
+        </address>
+        
+        <p>
+            Generado el: 
+            <!-- <time> permite a las máquinas leer la fecha de forma precisa -->
+            <time datetime="2025-12-23">23 de Diciembre de 2025</time>
+        </p>
+    </footer>
+
+</body>
+</html>
